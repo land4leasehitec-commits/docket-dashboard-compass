@@ -14,16 +14,318 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cases: {
+        Row: {
+          advocate: string
+          ai_summary: string | null
+          case_number: string
+          case_type: string
+          client_name: string
+          court: string
+          created_at: string
+          created_by: string | null
+          description: string
+          filing_date: string | null
+          id: string
+          next_hearing_date: string | null
+          opposing_party: string
+          priority: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          advocate?: string
+          ai_summary?: string | null
+          case_number: string
+          case_type?: string
+          client_name?: string
+          court?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          filing_date?: string | null
+          id?: string
+          next_hearing_date?: string | null
+          opposing_party?: string
+          priority?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          advocate?: string
+          ai_summary?: string | null
+          case_number?: string
+          case_type?: string
+          client_name?: string
+          court?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          filing_date?: string | null
+          id?: string
+          next_hearing_date?: string | null
+          opposing_party?: string
+          priority?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      document_chunks: {
+        Row: {
+          chunk_index: number
+          content: string
+          document_id: string
+          embedding: string
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          chunk_index: number
+          content: string
+          document_id: string
+          embedding: string
+          id?: never
+        }
+        Update: {
+          chunk_index?: number
+          content?: string
+          document_id?: string
+          embedding?: string
+          id?: never
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_chunks_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      documents: {
+        Row: {
+          action_items: string[]
+          amounts: string[]
+          case_id: string | null
+          created_at: string
+          document_date: string | null
+          error: string | null
+          file_name: string
+          github_error: string | null
+          github_path: string | null
+          github_sha: string | null
+          github_synced: boolean
+          id: string
+          language: string
+          page_count: number | null
+          parties: string[]
+          processed_at: string | null
+          sender: string | null
+          size_bytes: number
+          source: string
+          status: string
+          storage_path: string
+          subject: string | null
+          summary: string | null
+          text_chars: number | null
+          uploaded_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action_items?: string[]
+          amounts?: string[]
+          case_id?: string | null
+          created_at?: string
+          document_date?: string | null
+          error?: string | null
+          file_name: string
+          github_error?: string | null
+          github_path?: string | null
+          github_sha?: string | null
+          github_synced?: boolean
+          id?: string
+          language?: string
+          page_count?: number | null
+          parties?: string[]
+          processed_at?: string | null
+          sender?: string | null
+          size_bytes?: number
+          source?: string
+          status?: string
+          storage_path: string
+          subject?: string | null
+          summary?: string | null
+          text_chars?: number | null
+          uploaded_by?: string | null
+        }
+        Update: {
+          action_items?: string[]
+          amounts?: string[]
+          case_id?: string | null
+          created_at?: string
+          document_date?: string | null
+          error?: string | null
+          file_name?: string
+          github_error?: string | null
+          github_path?: string | null
+          github_sha?: string | null
+          github_synced?: boolean
+          id?: string
+          language?: string
+          page_count?: number | null
+          parties?: string[]
+          processed_at?: string | null
+          sender?: string | null
+          size_bytes?: number
+          source?: string
+          status?: string
+          storage_path?: string
+          subject?: string | null
+          summary?: string | null
+          text_chars?: number | null
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "documents_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hearings: {
+        Row: {
+          case_id: string
+          created_at: string
+          hearing_date: string
+          id: string
+          next_step: string
+          outcome: string
+          purpose: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_id: string
+          created_at?: string
+          hearing_date: string
+          id?: string
+          next_step?: string
+          outcome?: string
+          purpose?: string
+        }
+        Update: {
+          case_id?: string
+          created_at?: string
+          hearing_date?: string
+          id?: string
+          next_step?: string
+          outcome?: string
+          purpose?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hearings_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      case_breakdown: {
+        Args: { dimension: string }
+        Returns: {
+          active: number
+          disposed: number
+          key: string
+          next_hearing: string
+          total: number
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      match_document_chunks: {
+        Args: {
+          filter_case?: string
+          match_count?: number
+          query_embedding: string
+        }
+        Returns: {
+          case_id: string
+          chunk_index: number
+          content: string
+          document_id: string
+          file_name: string
+          similarity: number
+        }[]
+      }
+      public_dashboard_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +452,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
